@@ -280,8 +280,15 @@ dependency tree). Version 1.0.2 (versionCode 3). A Bangla tea-stall idle game; P
   button uses the clipboard. Ratings — Play In-App Review at a new stall or a finished story, from
   day 3, at most every 30 days (`reviewAt` in the save); the rating page's store button opens the
   Play Store page. No new permission.
-- **Ads / analytics / crash reporting:** none (ads are behind a fake until a
-  later version). Play In-App Review is bundled but never called.
+- **Ads (from 1.0.9, versionCode 10; verified 2 December 2026 with `aapt2 dump
+  permissions`):** Google Mobile Ads SDK 25.5.0 + UMP 4.0.0 via
+  react-native-google-mobile-ads 17.4.0 — adds `com.google.android.gms.permission.AD_ID`,
+  `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`.
+  AdMob app `ca-app-pub-9302563927187892~8215074817`, one rewarded unit. Rewarded videos only,
+  on the welcome-back card's double button, at most 5 a day (`ads` date and count in the save),
+  none for মালিক পাস holders; UMP consent form where required; max content rating PG.
+  `RECEIVE_BOOT_COMPLETED` is no longer in the release build (13 permissions + the receiver one).
+- **Analytics / crash reporting:** none. Play In-App Review is bundled but never called.
 - **Storage:** MMKV id `chadokan` — `chaDokan.save.v1` (the game and its
   settings; from 1.0.1 also `owner`/`pass` flags, the last 30 credited gem-pack
   purchase tokens `iapTokens`, the pass's last daily-gems date `passDay`), `chaDokan.weather` (last rain reading and its time), `chaDokan.board.v1` (from 1.0.5: the last Play Games leaderboard pages per tab — gamer names, scores, the player's rank — shown at once, refreshed on open and in the background at most every 5 min),

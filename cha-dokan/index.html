@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · চা দোকান (Cha Dokan)</title>
-<meta name="description" content="চা দোকান's developer collects nothing and has no server: no ads, no analytics. Optional Google Play Games sign-in puts your earnings on leaderboards and keeps a cloud save in your own Google account; optional purchases go through Google Play. The only other network request asks Open-Meteo whether it is raining in Dhaka.">
+<meta name="description" content="চা দোকান's developer collects nothing and has no server, and there are no analytics. Optional rewarded video ads come from Google AdMob, which receives your advertising ID; optional Google Play Games sign-in puts your earnings on leaderboards and keeps a cloud save in your own Google account; optional purchases go through Google Play. The only other network request asks Open-Meteo whether it is raining in Dhaka.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfcfb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e0d" media="(prefers-color-scheme: dark)">
@@ -25,7 +25,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated 28 November 2026 · version 1.0.5</p>
+<p class="updated">Last updated 2 December 2026 · version 1.0.9</p>
 
 <dl class="meta">
   <div><dt>Application</dt><dd>চা দোকান — Cha Dokan</dd></div>
@@ -36,7 +36,7 @@
 
 <div class="callout">
   <p><strong>The short version:</strong> the developer collects nothing about
-  you. There is no server behind the game, no ads, no analytics and no crash
+  you. There is no server behind the game, no analytics and no crash
   reporting. Your tea stall — its money, stalls, workers
   and settings — is saved on your phone and nowhere the developer can reach.</p>
 
@@ -52,6 +52,13 @@
   মালিক পাস through Google Play Billing. Google handles the payment; the game
   only learns what you bought, keeps that on your phone and sends it nowhere.
   Everything in the game can still be earned by playing.</p>
+
+  <p><strong>Optional rewarded ads come from Google AdMob.</strong> From version
+  1.0.9, when you come back to your stall you may <em>choose</em> to watch a short
+  video ad to double what the stall earned while you were away — at most five a
+  day, never forced, and never for মালিক পাস holders. Google AdMob receives your
+  device's advertising ID to show it; the developer does not
+  (<a href="#ads">§15</a>).</p>
 
   <p><strong>One small network request:</strong> about once an hour while you
   play, the game asks the free weather service <strong>Open-Meteo</strong>
@@ -70,17 +77,19 @@
 <table>
   <tbody>
     <tr><th>Data collected by the developer</th><td>None — there is no developer server</td></tr>
+    <tr><th>Data collected by the ads SDK</th><td>Device or other IDs (advertising ID), by Google AdMob</td></tr>
+    <tr><th>Data shared with third parties</th><td>Advertising ID, with Google, to serve ads</td></tr>
     <tr><th>Shared through Google Play Games</th><td>Only if you are signed in to Play Games: your earnings and customers served on three leaderboards, and your saved game in your own Google account</td></tr>
-        <tr><th>Data transmitted off the device</th><td>To Google only: Play Games scores and the cloud save while you are signed in, and purchases in Google Play's own sheet. The weather request carries only Dhaka's fixed coordinates</td></tr>
+        <tr><th>Data transmitted off the device</th><td>To Google only: ad requests to Google AdMob, Play Games scores and the cloud save while you are signed in, and purchases in Google Play's own sheet. The weather request carries only Dhaka's fixed coordinates</td></tr>
     <tr><th>Accounts or sign-in</th><td>No Cha Dokan account. Optional Google Play Games sign-in, for the leaderboards and cloud save</td></tr>
     <tr><th>Online leaderboards</th><td>Google Play Games: all-time earnings, this week's earnings, customers served — only if you are signed in</td></tr>
-    <tr><th>Advertising or advertising ID</th><td>None</td></tr>
+    <tr><th>Advertising</th><td>Yes — optional rewarded video ads from Google AdMob, only when you tap to watch one (to double the earnings shown when you come back); at most five a day; none for মালিক পাস holders; no banners, no ads between screens</td></tr>
     <tr><th>Analytics, telemetry or crash reporting</th><td>None</td></tr>
     <tr><th>In-app purchases</th><td>Optional, through Google Play Billing: gem packs, the shop-owner pack, the monthly মালিক পাস</td></tr>
     <tr><th>Chat or user-generated content</th><td>None — the game has no text field at all</td></tr>
-    <tr><th>Android permissions declared</th><td><code>INTERNET</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>BILLING</code> and six that its notification and scheduling libraries merge in — all listed in <a href="#permissions">§3</a></td></tr>
+    <tr><th>Android permissions declared</th><td><code>INTERNET</code>, <code>POST_NOTIFICATIONS</code>, <code>VIBRATE</code>, <code>BILLING</code>, four that the Google Mobile Ads SDK merges in (advertising ID and Android's Privacy Sandbox) and five that its notification and scheduling libraries merge in — all listed in <a href="#permissions">§3</a></td></tr>
     <tr><th>Notifications</th><td>Optional, at most one a day, made on your phone — no push service</td></tr>
-    <tr><th>Works in airplane mode</th><td>Completely — only the live Dhaka weather, the leaderboards, the cloud save and new purchases wait for a connection</td></tr>
+    <tr><th>Works in airplane mode</th><td>Completely — only the live Dhaka weather, the ads, the leaderboards, the cloud save and new purchases wait for a connection</td></tr>
     <tr><th>Android Auto Backup</th><td>Enabled for the game's save only — to your own Google account</td></tr>
     <tr><th>Age suitability</th><td>Ages 13 and up</td></tr>
   </tbody>
@@ -104,7 +113,7 @@
     <li><a href="#rights">Your rights</a></li>
     <li><a href="#verify">Verifying these claims</a></li>
     <li><a href="#children">Children</a></li>
-    <li><a href="#future">Future versions</a></li>
+    <li><a href="#ads">Advertising</a></li>
     <li><a href="#changes">Changes to this policy</a></li>
     <li><a href="#contact">Contact</a></li>
   </ol>
@@ -113,10 +122,11 @@
 <h2 id="collect">1. What the game collects</h2>
 
 <p><strong>Nothing reaches the developer.</strong> There is no server behind this
-game, no Cha Dokan account and no advertising, so there is nowhere for anything to
-go. The one thing that leaves the phone with your game in it is optional and goes
-to Google: if you are signed in to Google Play Games, your scores and a cloud copy
-of your save, described in <a href="#pgs">§6</a>.</p>
+game and no Cha Dokan account, so there is nowhere for anything to go. What leaves
+the phone is optional and goes to Google: if you are signed in to Google Play
+Games, your scores and a cloud copy of your save, described in <a href="#pgs">§6</a>;
+and, when you choose to watch a rewarded ad, what Google AdMob receives to show
+it, described in <a href="#ads">§15</a>.</p>
 
 <p>Specifically, the game never collects, requests or receives:</p>
 
@@ -128,7 +138,8 @@ of your save, described in <a href="#pgs">§6</a>.</p>
   reach no one but Google Play Games, and only while you are signed in</li>
   <li>your location, at any precision — the weather is always Dhaka's, from
   fixed coordinates built into the app</li>
-  <li>your device identifiers, Android ID or advertising ID</li>
+  <li>your device identifiers, Android ID or advertising ID — the advertising ID
+  goes to Google AdMob only, never to the developer (<a href="#ads">§15</a>)</li>
   <li>analytics, usage statistics, diagnostics or crash reports</li>
   <li>your contacts, photos, files, camera or microphone</li>
 </ul>
@@ -176,6 +187,11 @@ phone:</p>
       those stay with Google</td>
     </tr>
     <tr>
+      <td data-label="What is saved">Ads count</td>
+      <td data-label="Detail">How many rewarded ads you watched today, and the date (from version
+      1.0.9), so there are never more than five a day</td>
+    </tr>
+    <tr>
       <td data-label="What is saved">Play Games bookkeeping</td>
       <td data-label="Detail">Which Play Games achievements were reported, your latest place on
       the weekly leaderboard (for its weekly reward), when the game last asked Google Play for a
@@ -197,7 +213,8 @@ Play Games, the cloud save (<a href="#pgs">§6</a>).</p>
 
 <p>The released build declares these Android permissions. The game's own
 manifest asks for two; the rest are merged in by the libraries named beside
-them, so the list matches what <code>aapt2</code> prints for the build:</p>
+them, so the list matches what <code>aapt2</code> prints for the build (version
+1.0.9):</p>
 
 <table>
   <thead><tr><th>Permission</th><th>Comes from</th><th>Why it is there</th></tr></thead>
@@ -222,17 +239,21 @@ them, so the list matches what <code>aapt2</code> prints for the build:</p>
       have bought (from version 1.0.1). Grants access to no personal information.</td>
     </tr>
     <tr>
+      <td data-label="Permission"><code>com.google.android.gms.permission.AD_ID</code>,
+      <code>ACCESS_ADSERVICES_AD_ID</code>, <code>ACCESS_ADSERVICES_ATTRIBUTION</code>,
+      <code>ACCESS_ADSERVICES_TOPICS</code></td>
+      <td data-label="Comes from">Google Mobile Ads SDK 25.5.0 (through react-native-google-mobile-ads)</td>
+      <td data-label="Why it is there">Let Google AdMob read the advertising ID and use Android's Privacy
+      Sandbox to choose and measure the rewarded ads in <a href="#ads">§15</a> (from
+      version 1.0.9). Install-time; they grant no access to your files, location or
+      contacts.</td>
+    </tr>
+    <tr>
       <td data-label="Permission"><code>VIBRATE</code></td>
       <td data-label="Comes from">react-native-haptic-feedback; Notifee</td>
       <td data-label="Why it is there">A light tap of vibration on buttons, if you switch vibration on in
       Settings (it starts off). Grants access to the vibration motor and to no
       information.</td>
-    </tr>
-    <tr>
-      <td data-label="Permission"><code>RECEIVE_BOOT_COMPLETED</code></td>
-      <td data-label="Comes from">Notifee; AndroidX WorkManager</td>
-      <td data-label="Why it is there">Keeps a notification that is already scheduled after the phone
-      restarts. Does nothing if notifications are off.</td>
     </tr>
     <tr>
       <td data-label="Permission"><code>WAKE_LOCK</code>, <code>FOREGROUND_SERVICE</code>, <code>ACCESS_NETWORK_STATE</code></td>
@@ -255,7 +276,8 @@ them, so the list matches what <code>aapt2</code> prints for the build:</p>
   </tbody>
 </table>
 
-<p>None of them grants access to personal information. Only notifications ever
+<p>Apart from the advertising ID, which reaches Google AdMob only, none of them
+grants access to personal information. Only notifications ever
 prompt you; the others are install-time permissions, which is exactly why this
 policy says plainly what they are for.</p>
 
@@ -271,7 +293,7 @@ exists so the game's internal message receivers are <em>not</em> exposed to othe
 apps. It is listed here only so that the count matches what you actually see.</p>
 
 <p>There is <strong>no</strong> storage, location, camera, microphone, contacts,
-phone, exact-alarm or advertising-ID permission.</p>
+phone or exact-alarm permission.</p>
 
 <h2 id="network">4. Network access</h2>
 
@@ -308,12 +330,15 @@ from the third day, at most once every 30 days. Google Play decides whether it
 shows, and never tells the game whether or how you rated. The rating page's
 <em>Play Store-এ রিভিউ লিখুন</em> button opens the game's Play Store page.</p>
 
-<p>Everything else goes to Google through the Google Play apps on the phone:
-purchases (<a href="#purchases">§5</a>) and, if you are signed in to Play Games,
-the leaderboards and the cloud save (<a href="#pgs">§6</a>). There is no
+<p>Everything else goes to Google: purchases (<a href="#purchases">§5</a>) and, if
+you are signed in to Play Games, the leaderboards and the cloud save
+(<a href="#pgs">§6</a>), through the Google Play apps on the phone; and the
+rewarded ads, which the Google Mobile Ads SDK in the game loads from Google AdMob
+(<a href="#ads">§15</a>). There is no
 telemetry channel and nothing is sent to the developer. Put the phone in airplane
 mode and play: everything works, including the money your stall earns while you
-are away; the leaderboards and the cloud save simply wait.</p>
+are away; the ads, the leaderboards and the cloud save simply wait (without an
+ad, the double button is just not shown).</p>
 
 <h2 id="purchases">5. Purchases</h2>
 
@@ -409,12 +434,17 @@ which the game never calls.</p>
 <p>From version 1.0.2 it includes <strong>Google Play Games Services</strong>
 (v2, 22.1.0) for the leaderboards and cloud save in <a href="#pgs">§6</a>.</p>
 
-<p>There is <strong>no</strong> advertising network, analytics SDK, attribution
-SDK, crash reporter, A/B testing framework, push-notification service or
-social-media SDK in this game. Apart from the weather request in
-<a href="#network">§4</a>, Google Play Billing in <a href="#purchases">§5</a> and
-Google Play Games in <a href="#pgs">§6</a>, no bundled library contacts a
-server.</p>
+<p>From version 1.0.9 it includes the <strong>Google Mobile Ads SDK</strong>
+(25.5.0) and Google's <strong>User Messaging Platform</strong> (4.0.0, the consent
+form), through the open-source react-native-google-mobile-ads library, for the
+rewarded ads in <a href="#ads">§15</a>.</p>
+
+<p>There is <strong>no</strong> other advertising network, and no analytics SDK,
+attribution SDK, crash reporter, A/B testing framework, push-notification service
+or social-media SDK in this game. Apart from the weather request in
+<a href="#network">§4</a>, Google Play Billing in <a href="#purchases">§5</a>,
+Google Play Games in <a href="#pgs">§6</a> and Google AdMob in <a href="#ads">§15</a>,
+no bundled library contacts a server.</p>
 
 <h2 id="backup">9. Android Auto Backup</h2>
 
@@ -445,6 +475,9 @@ control of it:</p>
   <li><strong>Uninstalling</strong> the game removes all of it from the phone</li>
   <li>An Android backup in your Google account is managed — and can be deleted —
   from your Google account's backup settings</li>
+  <li>The advertising ID Google AdMob receives is reset or deleted in Android's
+  <em>Settings &rsaquo; Google &rsaquo; All services &rsaquo; Ads</em>; what Google
+  keeps about ads is managed in your Google Account</li>
   <li>Play Games scores and the cloud save are deleted from your
   <a href="https://play.google.com/games/profile">Play Games profile</a> (the
   game's entry there) or your Google Account</li>
@@ -458,8 +491,8 @@ anywhere the developer can reach.</p>
 <p>On the device, your data is protected by the Android application sandbox: the
 game's private storage is readable only by this app, and only on an unmodified
 device. There is no additional encryption layer, and none is claimed. The weather
-request uses HTTPS; Play Games and Play Billing use Google's own encrypted
-connections.</p>
+request uses HTTPS; Play Games, Play Billing and Google AdMob use Google's own
+encrypted connections.</p>
 
 <p>The strongest protection here is structural: there is no server holding your
 data, so there is no breach of the developer's that could expose it.</p>
@@ -469,8 +502,8 @@ data, so there is no breach of the developer's that could expose it.</p>
 <p>Data-protection laws such as the GDPR give you rights of access, correction,
 export and erasure over personal data a service holds about you. Those rights are
 satisfied here in the simplest possible way: the developer collects no personal
-data, so there is no profile to access, correct or erase. What Google Play Games
-and Google Play hold about you is yours to see and delete in your Google Account,
+data, so there is no profile to access, correct or erase. What Google AdMob,
+Google Play Games and Google Play hold about you is yours to see and delete in your Google Account,
 under Google's privacy policy.</p>
 
 <h2 id="verify">13. Verifying these claims</h2>
@@ -483,7 +516,7 @@ under Google's privacy policy.</p>
   a sample board, marked as one, until it can reach Play Games again.</li>
   <li>With the Android SDK installed,
   <code>aapt2 dump permissions app-release.apk</code> prints the build's complete
-  permission list — the ten in <a href="#permissions">§3</a> plus the
+  permission list — the thirteen in <a href="#permissions">§3</a> plus the
   signature-level entry described there, and nothing else.</li>
 </ul>
 
@@ -491,18 +524,55 @@ under Google's privacy policy.</p>
 
 <p>চা দোকান is made for players aged 13 and up; it is not designed for children
 and is not part of Google Play's Families programme. It collects no data from
-anyone, children included: it shows no ads and has no chat, no messaging and no
-user-generated content. Its optional leaderboards and cloud save go through
-Google Play Games, and its optional purchases through Google Play, whose own
+anyone, children included, and has no chat, no messaging and no user-generated
+content. Its only ads are the optional rewarded videos in <a href="#ads">§15</a>,
+limited to Google's “parental guidance” content rating or milder. Its optional
+leaderboards and cloud save go through Google Play Games, and its optional
+purchases through Google Play, whose own
 controls (such as Play Games profile visibility and requiring authentication for
 purchases) apply.</p>
 
-<h2 id="future">15. Future versions</h2>
+<h2 id="ads">15. Advertising</h2>
 
-<p>A later version may add optional ads (Google AdMob). They are not in this
-version. Before a version with them ships, this page will be updated to say
-exactly what they send, to whom, and how to switch them off — and the Google Play
-<em>Data safety</em> declaration with it.</p>
+<p>From version 1.0.9 the game shows <strong>rewarded video ads</strong> from
+<strong>Google AdMob</strong>, and only one kind: when you come back to your stall,
+the card that shows what it earned while you were away may offer
+<em>দ্বিগুণ নিন</em> (double it) <em>▶ বিজ্ঞাপন দেখে</em> (by watching an ad). An ad
+plays only if you tap that button; the plain <em>নিন</em> button takes the
+earnings without one. At most five ads a day; none at all for মালিক পাস holders,
+who get the double without an ad. There are no banners and no ads between
+screens.</p>
+
+<h3>Consent</h3>
+
+<p>Where the law asks for it (for example in the European Economic Area and the
+United Kingdom), Google's own consent form appears before any ad is requested,
+and the game follows your answer. Elsewhere the game asks Google for ads without
+a form.</p>
+
+<h3>What Google receives</h3>
+
+<p>To select, serve and measure ads, Google may collect your device's
+<strong>advertising ID</strong>, device information such as model, Android
+version and language, an <strong>approximate location derived from your IP
+address</strong> (the game itself has no location permission), and standard ad
+events such as whether an ad was shown, watched to the end or tapped. This goes
+<strong>to Google, not to the developer</strong>, who sees only aggregate
+earnings in the AdMob dashboard. Google's description of how it uses data from
+apps that use its services is at
+<a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+<h3>What Google does not receive</h3>
+
+<p>The ad request carries no data from inside the game — not your stall, your
+money, your progress, your Play Games profile or your purchases.</p>
+
+<h3>Turning ad personalisation off</h3>
+
+<p>In <em>Settings &rsaquo; Google &rsaquo; All services &rsaquo; Ads</em>, choose
+<em>Delete advertising ID</em> (on older versions, <em>Opt out of Ads
+Personalisation</em>). The game keeps working exactly as before, and you can
+always take your earnings without watching an ad.</p>
 
 <h2 id="changes">16. Changes to this policy</h2>
 
@@ -513,6 +583,7 @@ version that did it shipped.</p>
 <table>
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td data-label="Date">2 December 2026</td><td data-label="Change">For version 1.0.9: optional rewarded video ads from <strong>Google AdMob</strong> (§15), the advertising-ID and Privacy Sandbox permissions (§3), the ads SDK and consent form (§8), the day's ad count in the save (§2). The boot-completed permission is no longer in the build (§3).</td></tr>
     <tr><td data-label="Date">28 November 2026</td><td data-label="Change">For version 1.0.5: Play Games achievements and the weekly league's rewards (§6, §2), the share sheet with a picture of your stall and the rating sheet at happy moments (§4), and what the save keeps about them (§2).</td></tr>
     <tr><td data-label="Date">26 November 2026</td><td data-label="Change">For version 1.0.2: optional <strong>Google Play Games</strong> sign-in, three leaderboards and a cloud save in your own Google account (§6).</td></tr>
     <tr><td data-label="Date">26 November 2026</td><td data-label="Change">For version 1.0.1: optional purchases through <strong>Google Play Billing</strong> (§5), the <code>BILLING</code> permission, and what the game keeps about purchases on the phone.</td></tr>
