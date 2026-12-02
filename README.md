@@ -26,6 +26,7 @@ without taking the policies offline.
 | Summa Calculator: Scientific | `com.skrchowdhury.summa` | `/summa/` |
 | প্রস্তুতি (Prostuti) | `com.skrchowdhury.prostuti` | `/prostuti/` · terms `/prostuti/terms/` |
 | চা দোকান (Cha Dokan) | `com.skrchowdhury.chadokan` | `/cha-dokan/` |
+| Ortuva | `com.skrchowdhury.ortuva` | `/ortuva/` · terms `/ortuva/terms/` |
 
 Base: `https://skrchowdhury.github.io/privacy-policies/`
 
@@ -300,6 +301,46 @@ dependency tree). Version 1.0.2 (versionCode 3). A Bangla tea-stall idle game; P
   cloud backup and device transfer.
 - **Notifications:** local (Notifee), at most one a day, never 22:00–08:00,
   offered by an in-game prompt after day 2; Android's prompt only on yes.
+
+### Ortuva
+
+Verified on 2 December 2026 against the app's source and its packaged release
+build (`aapt2 dump permissions`, manifest merger report). Version 1.0.0
+(versionCode 1). A daily planner with a focus timer; English and Bangla; aimed
+at ages 13 and up.
+
+- **Release permissions (14 + the generated receiver permission):** `INTERNET`
+  (app; RevenueCat); `ACCESS_NETWORK_STATE` (RevenueCat, androidx.work 2.8.0);
+  `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `ACCESS_NOTIFICATION_POLICY`,
+  `BROADCAST_CLOSE_SYSTEM_DIALOGS` (maxSdk 30) (Notifee); `RECEIVE_BOOT_COMPLETED`,
+  `WAKE_LOCK`, `FOREGROUND_SERVICE` (androidx.work, Notifee); `VIBRATE`
+  (react-native-haptic-feedback, Notifee); `READ_EXTERNAL_STORAGE` maxSdk 32
+  (app, profile photo on older Android); `WRITE_EXTERNAL_STORAGE` maxSdk 29
+  (react-native-image-crop-picker); `com.android.vending.BILLING` (Play Billing
+  9.1.0 via RevenueCat purchases 11.4.3). No calendar permission: 1.0.0 doesn't
+  read calendars. No foreground service is started by the app; no Do Not Disturb.
+- **Network:** Drive v3 REST on `www.googleapis.com`, scope `drive.appdata`
+  only, once the user connects Drive (Google Sign-In 16.2.0); RevenueCat
+  (`react-native-purchases` 11) with Google Play Billing for the `ortuva_pro`
+  subscription (monthly, yearly with a 7-day trial): an anonymous RevenueCat app
+  user ID, the purchase token and product, basic device details; no
+  `logIn`, attributes or device identifiers. No RevenueCat request while the
+  app's RevenueCat key is empty. No developer server, no ads, no analytics, no
+  crash reporter (Play's Android vitals only).
+- **Storage:** SQLite `dewly.db` (op-sqlite) — `projects` (spaces), `tasks`,
+  `completions`, `focus_sessions`, soft-deleted rows for 30 days. MMKV
+  `dewly-prefs` — profile name, "planning for", avatar (256 px JPEG, base64),
+  settings, backup state (`backup.email`, last time, size, auto), sync state,
+  dismissed cards and prompts. RevenueCat's SDK caches customer info.
+  `allowBackup="false"`.
+- **Drive files:** `ortuva-backup.json` (the four tables, soft-deleted rows
+  included; never settings, name or Pro status) and `ortuva-avatar.jpg`. Manual,
+  plus a daily backup on first open after 20 h (on by default once connected).
+  Sync (free) re-uploads the same file; restore on another phone.
+- **Files / share:** Export my data is JSON via the share sheet; Import from a
+  file uses ACTION_OPEN_DOCUMENT (own native module). Profile photo via Android's
+  photo picker. Feedback opens the email app (optional app details: version,
+  Android version, maker and model). Rate opens the Play listing.
 
 ## Page structure
 
