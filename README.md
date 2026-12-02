@@ -309,7 +309,8 @@ build (`aapt2 dump permissions`, manifest merger report). Version 1.0.0
 (versionCode 1). A daily planner with a focus timer; English and Bangla; aimed
 at ages 13 and up.
 
-- **Release permissions (14 + the generated receiver permission):** `INTERNET`
+- **Release permissions (14 + the generated receiver permission):** `READ_CALENDAR`
+  (app, asked for only on Continue); `INTERNET`
   (app; RevenueCat); `ACCESS_NETWORK_STATE` (RevenueCat, androidx.work 2.8.0);
   `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `ACCESS_NOTIFICATION_POLICY`,
   `BROADCAST_CLOSE_SYSTEM_DIALOGS` (maxSdk 30) (Notifee); `RECEIVE_BOOT_COMPLETED`,
@@ -317,8 +318,14 @@ at ages 13 and up.
   (react-native-haptic-feedback, Notifee); `READ_EXTERNAL_STORAGE` maxSdk 32
   (app, profile photo on older Android); `WRITE_EXTERNAL_STORAGE` maxSdk 29
   (react-native-image-crop-picker); `com.android.vending.BILLING` (Play Billing
-  9.1.0 via RevenueCat purchases 11.4.3). No calendar permission: 1.0.0 doesn't
-  read calendars. No foreground service is started by the app; no Do Not Disturb.
+  9.1.0 via RevenueCat purchases 11.4.3). No foreground service is started by the
+  app; no Do Not Disturb.
+- **Calendars:** own native module `OrtuvaCalendar` (CalendarContract, read-only):
+  visible calendars (id, display name, account name, colour) and one day's
+  Instances (title, location, times, calendar, colour; cancelled and declined
+  left out), read each time Today needs a day. Nothing cached, backed up,
+  exported or sent. Stored choices only: `cal.connected`, `cal.show`, `cal.off`
+  (calendar ids switched off), `cal.nudgeOff`, `cal.asked`.
 - **Network:** Drive v3 REST on `www.googleapis.com`, scope `drive.appdata`
   only, once the user connects Drive (Google Sign-In 16.2.0); RevenueCat
   (`react-native-purchases` 11) with Google Play Billing for the `ortuva_pro`

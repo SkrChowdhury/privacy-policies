@@ -39,7 +39,9 @@
   <p><strong>The short version:</strong> Ortuva is a daily planner with a focus
   timer. Your tasks, spaces, steps, notes, focus sessions and profile
   <strong>stay on your phone</strong>, and Today's plan, the suggestions and
-  Insights are all worked out on the phone. There is no Ortuva account, no
+  Insights are all worked out on the phone. If you connect your calendars, Ortuva
+  reads your events on the phone to show them on Today, and they never leave
+  it. There is no Ortuva account, no
   developer server, no ads and no analytics, and <strong>the developer receives
   nothing from inside the app</strong>.</p>
   <p>Three services are involved, and this page says exactly what each receives:
@@ -54,7 +56,8 @@
 <div class="callout plain" lang="bn">
   <p><strong>বাংলায় সংক্ষেপে:</strong> Ortuva একটি দৈনিক পরিকল্পনা ও ফোকাস
   টাইমারের অ্যাপ। আপনার কাজ, স্পেস, ধাপ, নোট, ফোকাস সেশন আর প্রোফাইল — সব আপনার
-  ফোনেই থাকে; আজকের পরিকল্পনা, পরামর্শ আর ইনসাইটসও ফোনেই তৈরি হয়। কোনো অ্যাকাউন্ট,
+  ফোনেই থাকে; আজকের পরিকল্পনা, পরামর্শ আর ইনসাইটসও ফোনেই তৈরি হয়। আপনি ক্যালেন্ডার যুক্ত করলে
+  Ortuva আজ-এ দেখানোর জন্য ফোনেই আপনার ইভেন্টগুলো পড়ে; সেগুলো ফোনের বাইরে যায় না। কোনো অ্যাকাউন্ট,
   ডেভেলপারের সার্ভার, বিজ্ঞাপন বা অ্যানালিটিক্স নেই; অ্যাপের ভেতরের কোনো তথ্য
   ডেভেলপার পান না। আপনি গুগল ড্রাইভ যুক্ত করলে তবেই আপনার কাজের একটি কপি
   <strong>আপনার নিজের গুগল ড্রাইভের</strong> লুকানো ফোল্ডারে যায়। Ortuva প্রো কেনা
@@ -78,7 +81,7 @@ declaration.</p>
     <tr><th>In-app purchases</th><td>Ortuva Pro, an optional monthly or yearly subscription, through Google Play Billing</td></tr>
     <tr><th>Analytics, telemetry or crash reporting by the app</th><td>None (§12)</td></tr>
     <tr><th>Your tasks, spaces, steps, notes and focus sessions</th><td>Kept on the phone; copied only to your own Drive if you connect it</td></tr>
-    <tr><th>Calendars</th><td>Not read by this version; there is no calendar permission (§5)</td></tr>
+    <tr><th>Calendar events</th><td>Read on the phone, read-only, only if you connect your calendars; never stored or sent (§5)</td></tr>
     <tr><th>Notifications</th><td>The reminders you set and the Focus timer, scheduled on the phone</td></tr>
     <tr><th>Location, contacts, camera or microphone</th><td>Never accessed</td></tr>
     <tr><th>Photos</th><td>Only the one picture you choose for your profile, through Android's photo picker (§6)</td></tr>
@@ -132,7 +135,9 @@ developer.</p>
   <li>your profile photo</li>
   <li>your location, at any precision</li>
   <li>analytics, usage statistics, diagnostics or crash reports from the app</li>
-  <li>your contacts, calendars, files, camera or microphone</li>
+  <li>your calendar events, which Ortuva reads on the phone only if you connect
+  your calendars (§5)</li>
+  <li>your contacts, files, camera or microphone</li>
 </ul>
 
 <p>The one record the developer can see is in RevenueCat, if you buy Pro: that a
@@ -253,11 +258,34 @@ developer has no access to them.</p>
 
 <h2 id="calendars">5. Calendars</h2>
 
-<p>This version of Ortuva <strong>does not read your phone's calendars</strong>
-and declares no calendar permission. If a later version shows your calendar
-events on Today, it will read them on the phone only, read-only, never send
-them anywhere, and ask Android's permission first — and this page will say so
-before that version ships.</p>
+<p>Showing your calendar events on Today is <strong>optional and off until you
+turn it on</strong>: from the <em>See your meetings here</em> card on Today, or
+<em>Profile &rsaquo; Calendars</em>. Tapping <em>Continue</em> shows Android's
+own Calendar permission prompt; nothing is read unless you allow it.</p>
+
+<p>Once allowed, Ortuva reads, through Android's calendar provider and only on
+the phone:</p>
+
+<ul>
+  <li>the list of calendars the phone shows (each one's name, account and
+  colour), for <em>Profile &rsaquo; Calendars</em>;</li>
+  <li>the events of the day Today is showing: title, time, place and the
+  calendar they belong to. Cancelled events and ones you declined are left
+  out.</li>
+</ul>
+
+<p>Access is <strong>read-only</strong>: Ortuva never creates, changes or
+deletes an event. Events are read again each time Today needs them and are
+<strong>not saved</strong> by Ortuva, not included in Drive backup, sync or
+Export, and <strong>never sent anywhere</strong>. Today uses them to place your
+meetings on the timeline and to keep its suggestions out of busy times. The only
+thing Ortuva remembers is your choice: whether calendars are connected, whether
+events show on Today, and which calendars you switched off.</p>
+
+<p>To stop, switch off <em>Show events on Today</em> or individual calendars in
+<em>Profile &rsaquo; Calendars</em>, or turn off Ortuva's Calendar permission in
+<em>Settings &rsaquo; Apps &rsaquo; Ortuva &rsaquo; Permissions</em>, which stops
+all reading.</p>
 
 <h2 id="photo">6. Your profile photo</h2>
 
@@ -301,6 +329,8 @@ you choose. Nothing is uploaded on its own.</p>
 <table>
   <thead><tr><th>Permission</th><th>Comes from</th><th>Why</th></tr></thead>
   <tbody>
+    <tr><td data-label="Permission"><code>READ_CALENDAR</code></td><td data-label="Comes from">The app</td><td data-label="Why">Showing
+      your calendar events on Today, read-only, only after you allow it (§5).</td></tr>
     <tr><td data-label="Permission"><code>INTERNET</code></td><td data-label="Comes from">The app; RevenueCat</td><td data-label="Why">Drive backup and
       sync (§4), and checking or buying Pro (§3).</td></tr>
     <tr><td data-label="Permission"><code>ACCESS_NETWORK_STATE</code></td><td data-label="Comes from">RevenueCat; WorkManager</td><td data-label="Why">Checking
@@ -339,13 +369,13 @@ you choose. Nothing is uploaded on its own.</p>
 generated by AndroidX. It is signature-level, grants access to nothing, and exists
 so the app's internal receivers are <em>not</em> exposed to other apps.</p>
 
-<p>There is <strong>no</strong> location, contacts, calendar, camera,
-microphone, phone or advertising-ID permission.</p>
+<p>There is <strong>no</strong> location, contacts, camera, microphone, phone
+or advertising-ID permission, and no permission to change calendars.</p>
 
 <h2 id="network">10. Network access</h2>
 
-<p>Planning, Today, tasks, reminders, Focus, Insights and the garden all work
-without a connection. The app's own code makes only one kind of request:</p>
+<p>Planning, Today, tasks, your calendar events, reminders, Focus, Insights and
+the garden all work without a connection. The app's own code makes only one kind of request:</p>
 
 <ul>
   <li><strong>Drive backup and sync</strong> on <code>www.googleapis.com</code>
@@ -408,6 +438,8 @@ attached.</p>
   <li><em>Settings &rsaquo; Apps &rsaquo; Ortuva &rsaquo; Storage &rsaquo; Clear
   data</em> removes all of it</li>
   <li>uninstalling the app removes all of it</li>
+  <li>Ortuva keeps no copy of your calendar events; turning off its Calendar
+  permission stops it reading them</li>
   <li>a Drive backup, if you made one, is deleted with <em>Remove backup</em> or
   from <em>Google Drive &rsaquo; Settings &rsaquo; Manage apps &rsaquo; Ortuva
   &rsaquo; Delete hidden app data</em></li>
@@ -452,6 +484,8 @@ say so before the version that did it shipped.</p>
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
     <tr><td data-label="Date">2 December 2026</td><td data-label="Change">First published for version 1.0.0.</td></tr>
+    <tr><td data-label="Date">2 December 2026</td><td data-label="Change">Calendars: 1.0.0 reads the phone's calendars, read-only and only on the
+      phone, once you allow it (§5, §9).</td></tr>
   </tbody>
 </table>
 
