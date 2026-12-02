@@ -19,7 +19,7 @@ without taking the policies offline.
 | শব্দ খেলা (Shobdo Khela) | `com.skrchowdhury.shobdokhela` | `/shobdo-khela/` · terms `/shobdo-khela/terms/` |
 | CNG দরদাম (CNG Dordam) | `com.skrchowdhury.cngdordam` | `/cng-dordam/` |
 | জমি হিসাব (Jomi Hishab) | `com.skrchowdhury.jomihishab` | `/jomi-hishab/` · terms `/jomi-hishab/terms/` |
-| Inked: Colour Nonograms | `com.skrchowdhury.inked` | `/inked/` |
+| Inked: Colour Nonograms | `com.skrchowdhury.inked` | `/inked/` · terms `/inked/terms/` |
 | ঠাকুরঘর (Thakurghor) | `com.skrchowdhury.thakurghor` | `/thakurghor/` · terms `/thakurghor/terms/` |
 | Onkoo (অংক) | `com.skrchowdhury.onkoo` | `/onkoo/` |
 | Onkoo Kids (অংক কিডস) | `com.skrchowdhury.onkookids` | `/onkoo-kids/` · terms `/onkoo-kids/terms/` |
