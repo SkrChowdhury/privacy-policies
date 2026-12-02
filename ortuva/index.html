@@ -74,7 +74,7 @@ declaration.</p>
 <table>
   <tbody>
     <tr><th>Personal data the developer receives from the app</th><td>None — there is no developer server</td></tr>
-    <tr><th>Declared on Google Play as collected (not shared)</th><td>Your tasks and profile photo, only if you connect Google Drive, sent to your own Drive (§4). Optional, encrypted in transit</td></tr>
+    <tr><th>Declared on Google Play as collected (not shared)</th><td>Your tasks, your name and settings, and your profile photo, only if you connect Google Drive, sent to your own Drive (§4). Optional, encrypted in transit</td></tr>
     <tr><th>Accounts or sign-in</th><td>None required. Google sign-in is used only for the optional Drive backup and sync</td></tr>
     <tr><th>Advertising</th><td>None, and no advertising ID</td></tr>
     <tr><th>In-app purchases</th><td>Ortuva Pro, an optional monthly or yearly subscription, through Google Play Billing</td></tr>
@@ -212,23 +212,33 @@ folder in your Drive that only Ortuva can see (Google's <em>app data
 folder</em>). It gives <strong>no</strong> access to the rest of your Drive, your
 email or your contacts.</p>
 
-<p>Ortuva keeps up to two files there:</p>
+<p>Ortuva keeps up to three files there:</p>
 
 <ul>
   <li><code>ortuva-backup.json</code> — your spaces, tasks (with notes, steps,
-  repeats and reminders), completions, focus sessions and Recently deleted, with
-  the time it was made. It does not contain your settings, your name or your
-  Pro status.</li>
+  repeats and reminders), completions, focus sessions and Recently deleted, and
+  your profile settings: the name you give, what you're planning for, language,
+  theme, time format, week start, reminder time, sounds, seasons, motion and
+  haptics, and your focus length and volume. It has the time it was made. It
+  does not contain your Pro status or anything that belongs to one phone (which
+  calendars you show, permissions, the Drive account).</li>
+  <li><code>ortuva-sync.json</code> — only if you switch sync on: the same tasks
+  and spaces, kept up to date by each phone that syncs, with each phone's model
+  name (for example "Samsung SM-S908E") and when it last synced, so you can
+  see which phones sync.</li>
   <li><code>ortuva-avatar.jpg</code> — your profile photo, if you have one,
   uploaded again only when it changes.</li>
 </ul>
 
 <p>Backups happen when you tap <em>Back up now</em>, and, while the daily
 backup is on (it is, once you connect), the first time you open Ortuva after
-20 hours or more. <strong>Sync</strong>, when switched on, keeps the same copy up
-to date; in this version it uploads this phone's data, and you bring it onto
-another phone with <em>Restore</em>. Restoring asks first, and offers
-<em>Undo</em>.</p>
+20 hours or more. The daily backup never replaces a backup with a phone that has
+no tasks yet. <strong>Restoring</strong> replaces the tasks and settings on the
+phone with the backup and offers <em>Undo</em>. On a new phone with no tasks,
+connecting Google Drive restores the backup straight away; on a phone that
+already has tasks, Ortuva asks first. <strong>Sync</strong>, when switched on,
+merges each phone's changes through <code>ortuva-sync.json</code>: the newest
+edit of each task wins, and deletions travel too.</p>
 
 <p><em>Remove backup</em> deletes Ortuva's files from your Drive.
 <em>Disconnect</em> also revokes Ortuva's access to your Google account. Neither
