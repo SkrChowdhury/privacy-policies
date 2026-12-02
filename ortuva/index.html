@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy · Ortuva</title>
-<meta name="description" content="Ortuva plans your days on your phone and sends the developer nothing from inside the app. Pro is sold through Google Play with RevenueCat, and Google Drive backup is optional; this page says exactly what each of them receives.">
+<meta name="description" content="Ortuva plans your days on your phone and sends the developer nothing from inside the app. Pro is sold through Google Play, and Google Drive backup is optional; this page says exactly what each of them receives.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfcfb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b0e0d" media="(prefers-color-scheme: dark)">
@@ -44,13 +44,12 @@
   it. There is no Ortuva account, no
   developer server, no ads and no analytics, and <strong>the developer receives
   nothing from inside the app</strong>.</p>
-  <p>Three services are involved, and this page says exactly what each receives:
-  <strong>Google Drive</strong>, only if you connect it for backup or sync, which
-  then keeps a copy of your tasks in a hidden folder of <em>your own</em> Drive;
-  <strong>Google Play Billing</strong>, which sells the optional Ortuva Pro
-  subscription; and <strong>RevenueCat</strong>, the service that checks whether
-  you have Pro, which keeps your purchase records under a random ID with no name
-  or email attached.</p>
+  <p>Two Google services are involved, and this page says exactly what each
+  receives: <strong>Google Drive</strong>, only if you connect it for backup or
+  sync, which then keeps a copy of your tasks in a hidden folder of <em>your
+  own</em> Drive; and <strong>Google Play</strong>, which sells the optional
+  Ortuva Pro subscription and tells the app on your phone whether you have
+  it.</p>
 </div>
 
 <div class="callout plain" lang="bn">
@@ -61,8 +60,8 @@
   ডেভেলপারের সার্ভার, বিজ্ঞাপন বা অ্যানালিটিক্স নেই; অ্যাপের ভেতরের কোনো তথ্য
   ডেভেলপার পান না। আপনি গুগল ড্রাইভ যুক্ত করলে তবেই আপনার কাজের একটি কপি
   <strong>আপনার নিজের গুগল ড্রাইভের</strong> লুকানো ফোল্ডারে যায়। Ortuva প্রো কেনা
-  হয় <strong>Google Play</strong>-এর মাধ্যমে, আর প্রো আছে কি না তা যাচাই করে
-  <strong>RevenueCat</strong> — নাম বা ইমেইল ছাড়া, একটি এলোমেলো আইডিতে। নিচের
+  হয় <strong>Google Play</strong>-এর মাধ্যমে, আর প্রো আছে কি না তা ফোনেই Google Play
+  জানিয়ে দেয়। নিচের
   ইংরেজি অংশটিই পূর্ণ নীতি।</p>
 </div>
 
@@ -75,7 +74,7 @@ declaration.</p>
 <table>
   <tbody>
     <tr><th>Personal data the developer receives from the app</th><td>None — there is no developer server</td></tr>
-    <tr><th>Declared on Google Play as collected (not shared)</th><td>Purchase history, with a random app ID, through RevenueCat, so Pro works (§3). Your tasks and profile photo, only if you connect Google Drive, sent to your own Drive (§4). Encrypted in transit</td></tr>
+    <tr><th>Declared on Google Play as collected (not shared)</th><td>Your tasks and profile photo, only if you connect Google Drive, sent to your own Drive (§4). Optional, encrypted in transit</td></tr>
     <tr><th>Accounts or sign-in</th><td>None required. Google sign-in is used only for the optional Drive backup and sync</td></tr>
     <tr><th>Advertising</th><td>None, and no advertising ID</td></tr>
     <tr><th>In-app purchases</th><td>Ortuva Pro, an optional monthly or yearly subscription, through Google Play Billing</td></tr>
@@ -140,8 +139,9 @@ developer.</p>
   <li>your contacts, files, camera or microphone</li>
 </ul>
 
-<p>The one record the developer can see is in RevenueCat, if you buy Pro: that a
-random app ID has a Pro subscription, with its dates and price (§3).</p>
+<p>If you buy Pro, Google Play gives the developer its standard sales reports
+and order records, as it does for every app on Google Play; the app itself sends
+nothing (§3).</p>
 
 <h2 id="storage">2. What is stored on your device</h2>
 
@@ -169,8 +169,8 @@ was called Ortuva) and a small settings store (MMKV, instance
     <tr><td data-label="What is saved">Drive backup and sync</td><td data-label="Detail">Whether they're on, the time and size of the last
       backup, and the email address of the Google account you connected (shown on
       the Backup page)</td></tr>
-    <tr><td data-label="What is saved">Pro</td><td data-label="Detail">RevenueCat's last answer about your subscription and its
-      random app ID, so Pro works offline (§3)</td></tr>
+    <tr><td data-label="What is saved">Pro</td><td data-label="Detail">Whether you have Pro, as Google Play last reported it, so
+      Pro works offline (§3)</td></tr>
   </tbody>
 </table>
 
@@ -188,35 +188,19 @@ reflection, flexible repeats and three extra themes.</p>
 
 <h3>Google Play</h3>
 
-<p>Google handles the payment and your payment details through
-<strong>Google Play Billing</strong>; the developer never sees them. Your Google
-Play account and order records are held by Google under
+<p>Pro is sold through <strong>Google Play Billing</strong>. Google handles the
+payment and your payment details; the developer never sees them. There is no
+other company involved and no developer server: when the app starts, and when
+you open Pro, buy or restore, the app asks <strong>the Google Play app on your
+phone</strong> for the plans and their local prices and whether your Google
+account has the subscription, and confirms a new purchase to Google as Google
+requires. Google Play doesn't tell the app who you are, and nothing from inside
+the app (no task, note, space or name) is sent.</p>
+
+<p>Google Play gives the developer its standard sales reports and order records
+for Pro, as for every app sold on Google Play. Your Google Play account and order
+records are held by Google under
 <a href="https://policies.google.com/privacy">Google's privacy policy</a>.</p>
-
-<h3>RevenueCat</h3>
-
-<p>Ortuva uses <strong>RevenueCat</strong> (RevenueCat, Inc.) to show the
-prices, process a purchase or restore with Google Play, and check whether you
-have Pro, so that Pro comes back after a reinstall and ends when a subscription
-ends. When the app starts, and when you open Pro, buy or restore, the RevenueCat
-library contacts RevenueCat's servers with:</p>
-
-<ul>
-  <li>a <strong>random app ID</strong> that RevenueCat makes on your phone — not
-  your name, email, Google account or advertising ID;</li>
-  <li>your Google Play <strong>purchase token</strong>, the product, its price
-  and currency, and the subscription's dates;</li>
-  <li>basic device details such as the Android version, the app's version,
-  your language and store country. Like any server, RevenueCat sees your IP
-  address.</li>
-</ul>
-
-<p>The developer can see these purchase records in RevenueCat's dashboard, and
-nothing else. Nothing from inside the app (no task, note, space or name) is
-sent. RevenueCat acts as the developer's service provider, under
-<a href="https://www.revenuecat.com/privacy">RevenueCat's privacy policy</a>.
-Until Pro is on sale in your country, the app makes no RevenueCat request and
-the Pro page says purchases aren't available.</p>
 
 <h2 id="drive">4. Google Drive backup and sync</h2>
 
@@ -331,9 +315,11 @@ you choose. Nothing is uploaded on its own.</p>
   <tbody>
     <tr><td data-label="Permission"><code>READ_CALENDAR</code></td><td data-label="Comes from">The app</td><td data-label="Why">Showing
       your calendar events on Today, read-only, only after you allow it (§5).</td></tr>
-    <tr><td data-label="Permission"><code>INTERNET</code></td><td data-label="Comes from">The app; RevenueCat</td><td data-label="Why">Drive backup and
-      sync (§4), and checking or buying Pro (§3).</td></tr>
-    <tr><td data-label="Permission"><code>ACCESS_NETWORK_STATE</code></td><td data-label="Comes from">RevenueCat; WorkManager</td><td data-label="Why">Checking
+    <tr><td data-label="Permission"><code>INTERNET</code></td><td data-label="Comes from">The app; the billing library
+      (openiap)</td><td data-label="Why">Drive backup and sync (§4), and buying or
+      checking Pro with Google Play (§3).</td></tr>
+    <tr><td data-label="Permission"><code>ACCESS_NETWORK_STATE</code></td><td data-label="Comes from">WorkManager; Google's
+      datatransport library</td><td data-label="Why">Checking
       for a connection before network work.</td></tr>
     <tr><td data-label="Permission"><code>POST_NOTIFICATIONS</code></td><td data-label="Comes from">The notification library
       (Notifee)</td><td data-label="Why">Showing the reminders you set and the Focus
@@ -356,7 +342,7 @@ you choose. Nothing is uploaded on its own.</p>
       image-cropping library</td><td data-label="Why">Its temporary file while you crop a
       profile photo on older phones.</td></tr>
     <tr><td data-label="Permission"><code>com.android.vending.BILLING</code></td><td data-label="Comes from">Google Play Billing
-      (via RevenueCat)</td><td data-label="Why">Buying and restoring Pro (§3).</td></tr>
+      (via react-native-iap)</td><td data-label="Why">Buying and restoring Pro (§3).</td></tr>
     <tr><td data-label="Permission"><code>ACCESS_NOTIFICATION_POLICY</code>,
       <code>BROADCAST_CLOSE_SYSTEM_DIALOGS</code> (Android 11 and older only)</td><td data-label="Comes from">Notifee</td><td data-label="Why">Declared
       by the library. Ortuva never changes Do Not Disturb and doesn't use
@@ -383,7 +369,7 @@ the garden all work without a connection. The app's own code makes only one kind
 </ul>
 
 <p>The rest comes from libraries: Google Sign-In for connecting Drive (§4), and
-RevenueCat with Google Play Billing for Pro (§3). Every connection uses HTTPS.
+Google Play Billing for Pro (§3). Every connection uses HTTPS.
 The fonts are built into the app, and the focus sounds are generated on the
 phone.</p>
 
@@ -402,8 +388,9 @@ told whether you rated it.</p>
 navigation, animation and drawing, the database (op-sqlite), settings storage
 (MMKV), notifications (Notifee), haptics, image cropping and translations. None
 of them contacts a server. The ones that use the network are
-<strong>Google Sign-In</strong> (§4) and <strong>RevenueCat</strong> with
-<strong>Google Play Billing</strong> (§3).</p>
+<strong>Google Sign-In</strong> (§4) and <strong>Google Play Billing</strong>
+(§3), which brings Google's own diagnostics transport for the billing
+connection.</p>
 
 <p>The app contains <strong>no</strong> ads, Firebase or Google Analytics,
 crash reporter, attribution SDK or social-media SDK. If you have chosen to share
@@ -445,11 +432,9 @@ attached.</p>
   &rsaquo; Delete hidden app data</em></li>
 </ul>
 
-<p>There is no account to close. To have your RevenueCat purchase records
-deleted, write to the address below with the Google Play order number from your
-receipt (it starts <code>GPA.</code>), and the developer will delete the matching
-records. Google's own order records and your Drive are managed through your
-Google account.</p>
+<p>There is no account to close and no deletion request to send the developer,
+because no copy exists anywhere the developer can reach. Google's order records
+and your Drive are managed through your Google account.</p>
 
 <h2 id="security">16. Security</h2>
 
@@ -462,10 +447,9 @@ backup sits in your own Google account, protected by its sign-in.</p>
 
 <p>Data-protection laws such as the GDPR give you rights of access, correction,
 export and erasure over personal data a service holds about you. Your data on
-the phone is yours to correct in the app, export (§8) and erase (§15). The only
-records the developer can reach are the RevenueCat purchase records (§3); write
-to the address below to see or delete them. Data held by Google is managed
-through your Google account.</p>
+the phone is yours to correct in the app, export (§8) and erase (§15). The developer
+holds none of it. Data held by Google, including Google Play's order records,
+is managed through your Google account.</p>
 
 <h2 id="children">18. Children</h2>
 
@@ -484,6 +468,8 @@ say so before the version that did it shipped.</p>
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
     <tr><td data-label="Date">2 December 2026</td><td data-label="Change">First published for version 1.0.0.</td></tr>
+    <tr><td data-label="Date">2 December 2026</td><td data-label="Change">Pro is sold through Google Play Billing directly; RevenueCat is no
+      longer used (§3).</td></tr>
     <tr><td data-label="Date">2 December 2026</td><td data-label="Change">Calendars: 1.0.0 reads the phone's calendars, read-only and only on the
       phone, once you allow it (§5, §9).</td></tr>
   </tbody>

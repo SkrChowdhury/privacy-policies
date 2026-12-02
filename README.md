@@ -311,14 +311,15 @@ at ages 13 and up.
 
 - **Release permissions (14 + the generated receiver permission):** `READ_CALENDAR`
   (app, asked for only on Continue); `INTERNET`
-  (app; RevenueCat); `ACCESS_NETWORK_STATE` (RevenueCat, androidx.work 2.8.0);
+  (app; openiap-google 4.2.1); `ACCESS_NETWORK_STATE` (androidx.work 2.8.0,
+  datatransport transport-backend-cct 3.1.8);
   `POST_NOTIFICATIONS`, `SCHEDULE_EXACT_ALARM`, `ACCESS_NOTIFICATION_POLICY`,
   `BROADCAST_CLOSE_SYSTEM_DIALOGS` (maxSdk 30) (Notifee); `RECEIVE_BOOT_COMPLETED`,
   `WAKE_LOCK`, `FOREGROUND_SERVICE` (androidx.work, Notifee); `VIBRATE`
   (react-native-haptic-feedback, Notifee); `READ_EXTERNAL_STORAGE` maxSdk 32
   (app, profile photo on older Android); `WRITE_EXTERNAL_STORAGE` maxSdk 29
   (react-native-image-crop-picker); `com.android.vending.BILLING` (Play Billing
-  9.1.0 via RevenueCat purchases 11.4.3). No foreground service is started by the
+  9.1.0 via react-native-iap 17.4.1 / openiap-google 4.2.1). No foreground service is started by the
   app; no Do Not Disturb.
 - **Calendars:** own native module `OrtuvaCalendar` (CalendarContract, read-only):
   visible calendars (id, display name, account name, colour) and one day's
@@ -327,18 +328,18 @@ at ages 13 and up.
   exported or sent. Stored choices only: `cal.connected`, `cal.show`, `cal.off`
   (calendar ids switched off), `cal.nudgeOff`, `cal.asked`.
 - **Network:** Drive v3 REST on `www.googleapis.com`, scope `drive.appdata`
-  only, once the user connects Drive (Google Sign-In 16.2.0); RevenueCat
-  (`react-native-purchases` 11) with Google Play Billing for the `ortuva_pro`
-  subscription (monthly, yearly with a 7-day trial): an anonymous RevenueCat app
-  user ID, the purchase token and product, basic device details; no
-  `logIn`, attributes or device identifiers. No RevenueCat request while the
-  app's RevenueCat key is empty. No developer server, no ads, no analytics, no
-  crash reporter (Play's Android vitals only).
+  only, once the user connects Drive (Google Sign-In 16.2.0); Google Play
+  Billing 9.1.0 through react-native-iap 17.4.1 (RevenueCat was dropped on
+  2 December 2026, before release) for the `ortuva_pro` subscription (base plans
+  `monthly` ৳149 and `yearly` ৳999, a 7-day trial offer on yearly): Play's own
+  report on the phone (getAvailablePurchases), new purchases acknowledged; no
+  developer server, no third party. No ads, no analytics, no crash reporter
+  (Play's Android vitals only).
 - **Storage:** SQLite `dewly.db` (op-sqlite) — `projects` (spaces), `tasks`,
   `completions`, `focus_sessions`, soft-deleted rows for 30 days. MMKV
   `dewly-prefs` — profile name, "planning for", avatar (256 px JPEG, base64),
   settings, backup state (`backup.email`, last time, size, auto), sync state,
-  dismissed cards and prompts. RevenueCat's SDK caches customer info.
+  dismissed cards and prompts, `pro.lastStatus` (Play's last answer).
   `allowBackup="false"`.
 - **Drive files:** `ortuva-backup.json` (the four tables, soft-deleted rows
   included; never settings, name or Pro status) and `ortuva-avatar.jpg`. Manual,
