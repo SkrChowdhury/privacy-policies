@@ -25,7 +25,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated 15 August 2026</p>
+<p class="updated">Last updated 3 December 2026</p>
 
 <dl class="meta">
   <div><dt>Application</dt><dd>GPA Calculator BD</dd></div>
@@ -92,13 +92,14 @@
 <h2 id="collect">1. What the app collects</h2>
 
 <p><strong>Nothing.</strong> Nothing is collected because nothing is sent
-anywhere. There is no server behind this app, no login, no profile and no
+anywhere. There is no server behind this app, no login, no online profile and no
 advertising.</p>
 
 <p>Specifically, the app never collects, requests or receives:</p>
 
 <ul>
-  <li>your name, email address, phone number or any other contact detail</li>
+  <li>your name, email address, phone number or any other contact detail (a name
+  you choose to add in the app stays on your phone — see section 2)</li>
   <li>your marks, grades, subjects, results or any other academic information</li>
   <li>your institution, roll number, registration number or board</li>
   <li>your location, at any precision</li>
@@ -130,11 +131,33 @@ unreadable to every other app on the phone:</p>
       <td data-label="Why">So a custom scale only has to be built once. Built-in scales ship inside the app and are not stored</td>
     </tr>
     <tr>
-      <td data-label="What is saved">Settings: theme, language, Bangla numerals, and whether you have seen the intro</td>
+      <td data-label="What is saved">Your name and avatar colour, only if you add them with <em>Add your name</em> in Settings. The name is optional and can be anything you like</td>
+      <td data-label="Why">So your PDF results, share cards and backups carry your name</td>
+    </tr>
+    <tr>
+      <td data-label="What is saved">Settings: theme, language, Bangla numerals, the exam level the subject lists open on, and whether you have seen the intro</td>
       <td data-label="Why">So the app opens the way you left it</td>
+    </tr>
+    <tr>
+      <td data-label="What is saved">When you last backed up, and whether that backup went to Google Drive; when you last dismissed the backup reminder; when the app last asked Google Play to show its rating sheet</td>
+      <td data-label="Why">So the app can show when you last backed up, and does not repeat a reminder or a rating request too soon</td>
     </tr>
   </tbody>
 </table>
+
+<p>What you type into the Target tab's tools — the admission check, private
+university tuition waivers, what if, final-exam marks and the scholarship GPA —
+is used while you are on that screen and is not saved.</p>
+
+<h3>The home-screen widget</h3>
+
+<p>If you add the app's widget to your home screen, it shows your most recently
+saved result. Android draws widgets outside the app, so the widget keeps its own
+small copy of what it displays — the result's name, figure and grade — in a
+separate private file (<code>shared_prefs/result_widget.xml</code>), which is
+also unreadable to other apps. Anyone who can see your home screen can see the
+widget, so remove it if you would rather not show your result there. The widget
+sends nothing anywhere.</p>
 
 <p>This data belongs to you. It is readable only by this app, is never
 transmitted, and is removed when you delete it in the app, clear the app's data
@@ -192,6 +215,23 @@ computed and stored on your phone.</p>
 <p>This is easy to confirm — put the phone in airplane mode and use the app
 normally. Nothing degrades, because nothing was ever coming from a server.</p>
 
+<h3>Google Play's rating sheet</h3>
+
+<p>Occasionally — from your second saved result on, only after saving a result
+of at least half the scale's maximum, and never more than once in four months —
+the app asks Google Play to show its in-app rating sheet. Google decides whether
+the sheet actually appears, and may show nothing. The sheet is drawn by the
+Google Play Store app, a separate app with its own network access; the request
+travels between the two apps on your phone, not over the network. Any rating or
+review you leave goes to Google under
+<a href="https://policies.google.com/privacy">Google's privacy policy</a>. This
+app sends nothing with the request and learns nothing back, not even whether you
+rated it.</p>
+
+<p>Likewise, <em>Rate on Google Play</em> in Settings opens the app's page in the Play Store app
+(or your browser, if the Play Store is missing). That is another app opening,
+not this app making a network request.</p>
+
 <p class="note">Internet access is declared only in the development build, so the
 bundler on a developer's own machine can serve code during development. It is not
 merged into the build published on Google Play.</p>
@@ -200,7 +240,13 @@ merged into the build published on Google Play.</p>
 
 <p>The app is built with React Native and bundles open-source libraries for
 navigation, list rendering, animation, gestures, local storage, haptics,
-translation, image capture, the system share sheet and the system file picker.</p>
+translation, image capture, the system share sheet and the system file picker.
+PDF results are assembled by the app's own code, on the phone.</p>
+
+<p>It also includes Google's Play In-App Review library
+(<code>com.google.android.play:review</code>), which is how the app asks for the
+rating sheet described in section 4. It declares no permissions and has no
+network access of its own; it only passes the request to the Play Store app.</p>
 
 <p>There is <strong>no</strong> advertising network, analytics SDK, attribution
 SDK, crash reporter, A/B testing framework, push-notification service or
@@ -215,9 +261,10 @@ may copy the app's saved data to <strong>your own Google account</strong>, so
 your history and custom scales can be restored if you set up a new phone, or
 transferred directly during a phone-to-phone setup.</p>
 
-<p>What is included in that backup is exactly the app's key-value store — saved
-results, custom scales and settings. Nothing else is included, because there is
-nothing else.</p>
+<p>What is included in that backup is exactly the app's key-value store — your
+entries, saved results, custom scales and settings, including your name and
+avatar colour if you added them. The widget's small file is not included; after
+a restore the widget fills itself in again from your saved results.</p>
 
 <p>The backup is held in your Google account under
 <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The
@@ -227,22 +274,33 @@ Backup</em>, or the per-app backup control your device provides.</p>
 
 <h2 id="export">7. Files you export or share</h2>
 
-<p>Three features can move data off your device, and every one of them requires
+<p>Five features can move data off your device, and every one of them requires
 you to act:</p>
 
 <ol>
-  <li><strong>Export backup.</strong> Writes a <code>.json</code> file containing
-  your saved results and custom scales to the app's own cache, then hands it to
-  Android's share sheet so you can put it wherever you want — Drive, Files, a
-  chat, an email to yourself. The file is named for the day it was made.</li>
-  <li><strong>Share a result card.</strong> Renders an image of a result and
+  <li><strong>Back up (to Google Drive or anywhere you choose).</strong> Makes a
+  <code>.json</code> file containing your saved results, custom scales and, if
+  you added them, your name and avatar colour, and opens Android's own
+  <em>Save</em> dialog. You choose where it goes. If you choose Google Drive
+  there, it is the Google Drive app that uploads the file to your own Drive
+  account; this app makes no network request and never sees your Google account.
+  Afterwards the app keeps only the date and whether the location Android handed
+  back belongs to Google Drive, so it can tell you when you last backed up. The
+  file is named for the day it was made.</li>
+  <li><strong>Share backup file.</strong> Hands the same file to Android's share
+  sheet, for sending to another phone or app of your choice.</li>
+  <li><strong>PDF result.</strong> Turns a saved result into a PDF, with your
+  name on it if you added one, and lets you either save it with the
+  <em>Save</em> dialog or send it through the share sheet.</li>
+  <li><strong>Share a result card.</strong> Renders an image of a result — a
+  story or a post — with its grade medal and, if you added one, your name, and
   hands that image to the share sheet.</li>
   <li><strong>Share a grading scale.</strong> Hands a small <code>.json</code>
   file describing the scale to the share sheet, so another student can import
   it.</li>
 </ol>
 
-<p>In all three cases <em>you</em> choose the destination, and the file goes only
+<p>In every case <em>you</em> choose the destination, and the file goes only
 where you send it. What happens to it afterwards is governed by whichever app or
 service you chose, not by this policy. Nothing is uploaded automatically, and
 nothing is sent if you dismiss the share sheet.</p>
@@ -260,7 +318,8 @@ is not a valid backup, it is rejected and nothing is changed.</p>
 
 <p>Importing merges into your library rather than overwriting it, and an imported
 scale is always added as a copy, so an import can never silently destroy work you
-already had.</p>
+already had. If a backup carries a name and this phone has none set, the name is
+filled in; a name already set on this phone is never replaced.</p>
 
 <h2 id="deletion">9. Retention and deletion</h2>
 
@@ -270,6 +329,9 @@ are in full control of removing it:</p>
 <ul>
   <li><strong>Clear</strong> on a calculator screen empties that screen's entries</li>
   <li><strong>Delete</strong> on a saved result or a custom scale removes that item</li>
+  <li><strong>Remove</strong> under <em>Settings &rsaquo; Edit your name</em> removes
+  your name</li>
+  <li>Removing the widget from your home screen stops it showing your result</li>
   <li><em>Settings &rsaquo; Apps &rsaquo; GPA Calculator BD &rsaquo; Storage &rsaquo;
   Clear data</em> removes everything at once</li>
   <li><strong>Uninstalling</strong> the app removes all of it</li>
@@ -308,7 +370,9 @@ uninstall erases it.</p>
   <li>Open <em>Settings &rsaquo; Apps &rsaquo; GPA Calculator BD &rsaquo;
   Permissions</em>. Vibration is the only entry.</li>
   <li>Turn on airplane mode and use every feature of the app. Nothing stops
-  working.</li>
+  working. (A backup saved to Google Drive is uploaded by the Drive app once the
+  phone is back online, and Google Play's rating sheet needs the Play Store app
+  to be online — both are those apps' work, not this one's.)</li>
   <li>With the Android SDK installed,
   <code>aapt2 dump permissions app-release.apk</code> prints the build's complete
   permission list — <code>VIBRATE</code> plus the signature-level entry described
@@ -321,6 +385,13 @@ uninstall erases it.</p>
 uniform grading scheme, and lets you build your own scales for anything else.
 Institutions differ in how they calculate CGPA and in how they treat retakes,
 exclusions and the fourth subject, which is exactly why custom scales exist.</p>
+
+<p>The admission check compares your GPA and subject grades with each unit's
+published minimum requirements for the session it shows. Meeting them means you
+can apply, not that you will get a seat, and universities change their rules
+every year — always read the official circular. Tuition waiver figures are the
+result-based waivers private universities have published; they change too, and
+the university decides.</p>
 
 <p>Results are for your own reference and planning. Your official result is
 whatever your education board or institution publishes — always treat the
@@ -344,6 +415,7 @@ shipped.</p>
 <table>
   <thead><tr><th>Date</th><th>Change</th></tr></thead>
   <tbody>
+    <tr><td data-label="Date">3 December 2026</td><td data-label="Change">Updated for version 1.1: the optional name and avatar colour, backing up to Google Drive through Android's Save dialog, PDF results, the home-screen widget, Google Play's in-app rating sheet, and the admission and tuition waiver tools. Still nothing is collected and the released build still has no internet permission.</td></tr>
     <tr><td data-label="Date">15 August 2026</td><td data-label="Change">Corrected the permissions section: the released build declares <code>VIBRATE</code>, which the previous wording did not mention. Added storage, library, deletion, security, rights and verification detail.</td></tr>
     <tr><td data-label="Date">15 August 2026</td><td data-label="Change">First published for version 1.0.1.</td></tr>
   </tbody>
