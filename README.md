@@ -342,9 +342,17 @@ at ages 13 and up.
   dismissed cards and prompts, `pro.lastStatus` (Play's last answer).
   `allowBackup="false"`.
 - **Drive files:** `ortuva-backup.json` (the four tables, soft-deleted rows
-  included; never settings, name or Pro status) and `ortuva-avatar.jpg`. Manual,
-  plus a daily backup on first open after 20 h (on by default once connected).
-  Sync (free) re-uploads the same file; restore on another phone.
+  included, plus the person's settings from `src/lib/portablePrefs.ts`: name,
+  planning-for, theme, palette, language, time format, week start, reminder
+  time, sounds, seasons, reduce motion, haptics, focus length and volume; never
+  Pro status or per-phone state), `ortuva-sync.json` (only with sync on: the
+  tables merged row by row, newest `updated_at` wins, plus a devices list of
+  model name and last sync time) and `ortuva-avatar.jpg`. Manual backup, plus a
+  daily one on first open after 20 h (on by default once connected), never
+  replacing a backup with a phone that has no tasks. Connecting a phone with no
+  tasks restores at once (with Undo); a phone with tasks is asked first.
+  Data safety must list Personal info › Name (collected, optional, app
+  functionality, not shared) once a build with settings in the backup ships.
 - **Files / share:** Export my data is JSON via the share sheet; Import from a
   file uses ACTION_OPEN_DOCUMENT (own native module). Profile photo via Android's
   photo picker. Feedback opens the email app (optional app details: version,
