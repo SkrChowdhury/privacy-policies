@@ -287,8 +287,10 @@ dependency tree). Version 1.0.2 (versionCode 3). A Bangla tea-stall idle game; P
   react-native-google-mobile-ads 17.4.0 — adds `com.google.android.gms.permission.AD_ID`,
   `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`, `ACCESS_ADSERVICES_TOPICS`.
   AdMob app `ca-app-pub-9302563927187892~8215074817`, one rewarded unit. Rewarded videos only,
-  on the welcome-back card's double button, at most 5 a day (`ads` date and count in the save),
-  none for মালিক পাস holders; UMP consent form where required; max content rating PG.
+  on the welcome-back card's double button; from 1.0.11 also the daily gift's double and the
+  rush challenge's +60 s; from 1.0.12 also the stall sheet's top-up (2 a day) and a special
+  order's wait (once per order). At most 7 a day (`ads` date, count and the top-ups' count in
+  the save), none for মালিক পাস holders; UMP consent form where required; max content rating PG.
   `RECEIVE_BOOT_COMPLETED` is no longer in the release build (13 permissions + the receiver one).
 - **Analytics / crash reporting:** none. Play In-App Review is bundled but never called.
 - **Storage:** MMKV id `chadokan` — `chaDokan.save.v1` (the game and its
