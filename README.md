@@ -27,6 +27,7 @@ without taking the policies offline.
 | প্রস্তুতি (Prostuti) | `com.skrchowdhury.prostuti` | `/prostuti/` · terms `/prostuti/terms/` |
 | চা দোকান (Cha Dokan) | `com.skrchowdhury.chadokan` | `/cha-dokan/` |
 | Ortuva | `com.skrchowdhury.ortuva` | `/ortuva/` · terms `/ortuva/terms/` |
+| Swatchling | `com.skrchowdhury.swatchling` | `/swatchling/` · terms `/swatchling/terms/` |
 
 Base: `https://skrchowdhury.github.io/privacy-policies/`
 
@@ -360,6 +361,52 @@ at ages 13 and up.
   file uses ACTION_OPEN_DOCUMENT (own native module). Profile photo via Android's
   photo picker. Feedback opens the email app (optional app details: version,
   Android version, maker and model). Rate opens the Play listing.
+
+### Swatchling
+
+Verified on 11 December 2026 against the app's source and its merged release
+manifest. Version 1.0.0 (versionCode 2), before release. A knitting and crochet
+row counter; English; aimed at ages 13 and up.
+
+- **Release permissions (12 + the generated receiver permission):** `INTERNET`
+  (app; ads SDK); `VIBRATE` (app, haptic tick); `RECORD_AUDIO` (app, voice
+  counting, asked for only when switched on); `POST_NOTIFICATIONS` (app);
+  `WAKE_LOCK`, `ACCESS_NETWORK_STATE`, `FOREGROUND_SERVICE` (WorkManager,
+  Notifee, ads SDK); `AD_ID`, `ACCESS_ADSERVICES_AD_ID`, `_ATTRIBUTION`,
+  `_TOPICS` (Google Mobile Ads); `com.android.vending.BILLING`
+  (react-native-iap). Notifee's `SCHEDULE_EXACT_ALARM` and
+  `ACCESS_NOTIFICATION_POLICY` are stripped with `tools:node="remove"`. No camera
+  or storage permission: photos come from the camera app or the photo picker
+  (react-native-image-picker), patterns from ACTION_OPEN_DOCUMENT.
+- **Ads:** Google AdMob (react-native-google-mobile-ads, UMP consent in the
+  EEA, UK and Switzerland; "Ad privacy choices" on You reopens it). Native ads on
+  Home ("Also on the needles"), the Wall and the yarn stash; one rewarded ad at
+  the 3-project limit, giving a fourth project for 7 days. Never in the counter,
+  on You, in onboarding, or for Plus.
+- **Billing:** Google Play Billing via react-native-iap, products
+  `plus_monthly`, `plus_yearly` (7-day trial) and `plus_lifetime`; signatures
+  checked on the phone with the Play licence key; no server.
+- **Storage:** MMKV instance `swatchling` (projects with counters, reminders,
+  notes, pattern and chart; stash; daily history; tools; settings incl. first
+  name; entitlement and bonus-project end); `files/photos` (copies of photos,
+  up to 2048 px, and pattern files); `files/backup/state.json` (snapshot for the
+  zip and the nightly job); SharedPreferences `swatchling_backup` (connected,
+  nightly, Wi-Fi only, last time and error; no email) and `launch` (theme).
+  `allowBackup="false"`.
+- **Drive (Plus):** scope `drive.appdata` only; files
+  `Swatchling-backup-<ms>.zip` (`swatchling.json` + `photos/`), newest 7 kept;
+  manual, plus nightly WorkManager job around 02:30, battery not low, Wi-Fi only
+  by default. Cloud project `swatchling`.
+- **Files / share:** backup zip via the system save dialog, project list CSV,
+  restore via ACTION_OPEN_DOCUMENT (asks first); share card PNG via the share
+  sheet or MediaStore `Pictures/Swatchling` (Android 10+).
+- **Voice:** Android SpeechRecognizer, on-device on Android 12+ where available,
+  otherwise the system recogniser with `EXTRA_PREFER_OFFLINE`; only while the
+  counter is open; nothing recorded or kept.
+- **Notifications:** counting notification with Undo / +1 row, and "Reminder
+  rows" alerts (Notifee); local-only for free users, so Wear OS mirroring is a
+  Plus perk. Home-screen widgets (Plus) via react-native-android-widget.
+- **No** analytics, Firebase, crash reporter or external links.
 
 ## Page structure
 
