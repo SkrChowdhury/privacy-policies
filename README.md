@@ -28,6 +28,7 @@ without taking the policies offline.
 | চা দোকান (Cha Dokan) | `com.skrchowdhury.chadokan` | `/cha-dokan/` |
 | Ortuva | `com.skrchowdhury.ortuva` | `/ortuva/` · terms `/ortuva/terms/` |
 | Swatchling | `com.skrchowdhury.swatchling` | `/swatchling/` · terms `/swatchling/terms/` |
+| Flatbird: PDF Scanner | `com.skrchowdhury.flatbird` | `/flatbird/` · terms `/flatbird/terms/` |
 
 Base: `https://skrchowdhury.github.io/privacy-policies/`
 
@@ -407,6 +408,54 @@ row counter; English; aimed at ages 13 and up.
   rows" alerts (Notifee); local-only for free users, so Wear OS mirroring is a
   Plus perk. Home-screen widgets (Plus) via react-native-android-widget.
 - **No** analytics, Firebase, crash reporter or external links.
+
+### Flatbird: PDF Scanner
+
+Verified on 14 December 2026 against the app's source and its packaged release
+build (`aapt2 dump permissions`, `backup_rules.xml`,
+`data_extraction_rules.xml`, `app/build.gradle`, `package.json`). Version 1.0.0
+(versionCode 1). An offline document scanner with PDF tools; English and Bangla;
+aimed at ages 13 and up. Not yet on Google Play when first written.
+
+- **Release permissions (14 + the generated receiver permission):** `CAMERA`
+  (own CameraX scanner, asked on first scan); `INTERNET`, `ACCESS_NETWORK_STATE`
+  (app, Mobile Ads, Play Billing); `com.android.vending.BILLING` (Play Billing
+  9.2.1, called directly from the app's own `Billing.kt`); `AD_ID`,
+  `ACCESS_ADSERVICES_AD_ID`, `ACCESS_ADSERVICES_ATTRIBUTION`,
+  `ACCESS_ADSERVICES_TOPICS` (react-native-google-mobile-ads 17.6);
+  `POST_NOTIFICATIONS` (expiry reminders); `WAKE_LOCK`, `FOREGROUND_SERVICE`
+  (androidx.work 2.10); `USE_BIOMETRIC`, `USE_FINGERPRINT` (androidx.biometric,
+  App lock and Vault); `WRITE_EXTERNAL_STORAGE` maxSdk 28 (MediaStore downloads
+  on Android 9 and older). No storage/photo permission: Android's photo picker
+  and document picker only. The debug build's `ACCESS_LOCAL_NETWORK` prompt comes
+  from React Native's dev tools and is not in release.
+- **Network:** Google AdMob (free tier only; the SDK is never initialised for
+  Pro) with UMP consent and a "Ad privacy choices" row in Settings; Google Play
+  Billing (`pro_yearly` with a 7-day trial offer, `pro_monthly`, one-time
+  `pro_lifetime`); Play In-App Review; Google Play services downloads of the
+  unbundled ML Kit models (text recognition Latin + Devanagari, code scanner,
+  subject segmentation, document scanner fallback). Tesseract `ben` is bundled.
+  No HTTP calls in the app's code, no analytics, no crash reporter
+  (`src/features/crash.ts` keeps the last error in MMKV only). If Crashlytics is
+  ever added, this page, the index and Data safety must change first.
+- **Ads:** native card on Home, banner on Files, interstitial after every 3rd
+  export with a 60 s cooldown, rewarded only on tap (one Pro tool, one file).
+  Never on Camera, Crop, editors or Viewer (`tokens.ts › ads`).
+- **Storage:** `files/docs` (PDFs, images, thumbnails); op-sqlite DB — `docs`
+  (name, folder, size, pages, dates, receipt fields), FTS5 `doc_text` (OCR text
+  per page), `folders`, `reminders`, `qr_history`, `signatures` (SVG), `stats`;
+  MMKV `flatbird` — settings, `lock.pin` (SHA-256 hash), `pro.*`, ad pacing,
+  `crash.last`, review flag. Bin auto-deletes after 30 days.
+- **`allowBackup="true"`:** cloud backup includes the database and `files/mmkv`
+  only (so OCR text, names, signatures, PIN hash, Pro cache), never `files/docs`;
+  device-to-device transfer includes all files.
+- **Data safety:** declare Device or other IDs (advertising ID) collected and
+  shared with Google for advertising, plus what AdMob's own Data safety guidance
+  lists (app interactions, diagnostics). Photos, files and messages are processed
+  on the device only and not collected.
+- **Files / share:** Share via the share sheet; Download to `Download/Flatbird`
+  via MediaStore; receipts CSV there too; VIEW/SEND intents open a PDF or image
+  shared in. Links on tap only: QR results, Play listing, LinkedIn, portfolio.
 
 ## Page structure
 
