@@ -29,6 +29,7 @@ without taking the policies offline.
 | Ortuva | `com.skrchowdhury.ortuva` | `/ortuva/` · terms `/ortuva/terms/` |
 | Swatchling | `com.skrchowdhury.swatchling` | `/swatchling/` · terms `/swatchling/terms/` |
 | Flatbird: PDF Scanner | `com.skrchowdhury.flatbird` | `/flatbird/` · terms `/flatbird/terms/` |
+| Kagoj | `com.skrchowdhury.kagoj` | `/kagoj/` · terms `/kagoj/terms/` |
 
 Base: `https://skrchowdhury.github.io/privacy-policies/`
 
@@ -456,6 +457,57 @@ aimed at ages 13 and up. Not yet on Google Play when first written.
 - **Files / share:** Share via the share sheet; Download to `Download/Flatbird`
   via MediaStore; receipts CSV there too; VIEW/SEND intents open a PDF or image
   shared in. Links on tap only: QR results, Play listing, LinkedIn, portfolio.
+
+### Kagoj
+
+Verified on 16 December 2026 against the app's source and its packaged release
+build (`aapt2 dump permissions`, the release manifest-merger report,
+`AndroidManifest.xml`, `package.json`). Version 1.0 (versionCode 1). An offline
+notes app (notes, checklists, reminders, calendar, Vault); English interface,
+any language typed; aimed at ages 13 and up. Not yet on Google Play when first
+written.
+
+- **Release permissions (13 + the generated receiver permission):** `INTERNET`
+  (app, openiap); `ACCESS_NETWORK_STATE` (WorkManager, Play services transport);
+  `com.android.vending.BILLING` (react-native-iap / openiap-google, Play Billing
+  9.1); `POST_NOTIFICATIONS` (reminders, Notifee); `SCHEDULE_EXACT_ALARM`
+  maxSdk 33 (app, tsbackgroundfetch); `RECEIVE_BOOT_COMPLETED` (app, WorkManager);
+  `WAKE_LOCK`, `FOREGROUND_SERVICE` (WorkManager, tsbackgroundfetch, Notifee);
+  `ACCESS_NOTIFICATION_POLICY`, `BROADCAST_CLOSE_SYSTEM_DIALOGS` maxSdk 30
+  (Notifee); `VIBRATE` (app, react-native-haptic-feedback); `USE_BIOMETRIC`,
+  `USE_FINGERPRINT` (react-native-biometrics, androidx.biometric). No camera,
+  microphone, location, storage or photo permission: images come from Android's
+  photo picker (react-native-image-picker `launchImageLibrary`).
+- **Network:** Google Drive REST (`drive.appdata` only; Google Sign-In) and
+  Google Play Billing (`kagoj_plus_monthly`, `kagoj_plus_yearly` with a 7-day
+  trial, one-time `kagoj_plus_lifetime`). No other hosts. The editor WebView
+  loads only `file:///android_asset/editor/`. No ads, analytics or crash
+  reporter. If any is ever added, this page, the index and Data safety must
+  change first.
+- **Backup:** `kagoj-backup-<ISO time>.json` in the Drive app folder: non-Vault
+  notes (images inline as data URIs), labels, day stamps, and a `vault` box
+  (AES-256-GCM, key wrapped with the Vault's RSA-2048 public key). Daily via
+  react-native-background-fetch, Wi-Fi only by default. Retention: free keeps the
+  newest per day for 7 days; Plus 30 daily + newest per month for 12 months.
+  Restore merges by id and never deletes.
+- **Vault:** PIN → PBKDF2-SHA256 120 000 → unwraps the RSA private key; PIN
+  never stored. Fingerprint: Keystore key signature wraps the PIN key. Vault
+  notes are hidden from lists, search, calendar and widgets; their reminders read
+  "A note in your Vault". On the phone they are not encrypted at rest (sandbox
+  only). The page says this. Forgot PIN without a fingerprint resets the Vault and
+  deletes its notes.
+- **Storage:** op-sqlite `notes` (+ FTS5 `notes_fts`), `labels`, `history`
+  (7 days free, full with Plus), `stamps`; MMKV `kagoj`: settings, Vault keys,
+  backup state including the Google account email, Plus cache, widget config.
+  Trash purges after 30 days.
+- **`allowBackup="false"`.**
+- **Data safety:** declare personal info "Other user-generated content" (notes)
+  as collected, not shared, optional, encrypted in transit, for app
+  functionality (backup to the user's own Drive); photos the same if images are
+  in notes. No ads ID, no location.
+- **Share / links:** note text via the share sheet; PDF (Plus) via
+  react-native-share; feedback and rating open `mailto:` with only a subject; Play
+  listing and `skrchowdhury.online` on tap; links in notes on tap.
 
 ## Page structure
 
