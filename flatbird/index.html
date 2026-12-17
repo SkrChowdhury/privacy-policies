@@ -25,7 +25,7 @@
 </header>
 
 <h1>Privacy Policy</h1>
-<p class="updated">Last updated 14 December 2026</p>
+<p class="updated">Last updated 17 December 2026</p>
 
 <dl class="meta">
   <div><dt>Application</dt><dd>Flatbird: PDF Scanner</dd></div>
@@ -59,7 +59,7 @@ declaration.</p>
     <tr><th>Data sent to the developer</th><td>None — there is no server</td></tr>
     <tr><th>Your documents, scans and their text</th><td>Stay on your phone. Never uploaded by the app</td></tr>
     <tr><th>Data shared with third parties</th><td>The advertising ID and related device data, shared with Google to serve ads in the free version</td></tr>
-    <tr><th>Data transmitted off the device</th><td>Ad requests (free version), purchase checks (Google Play), and downloads of Google's on-device recognition models by Google Play services. Nothing about your documents</td></tr>
+    <tr><th>Data transmitted off the device</th><td>Ad requests (free version), purchase checks (Google Play), and downloads of on-device recognition models from Google Play and Google Play services. Nothing about your documents</td></tr>
     <tr><th>Accounts or sign-in</th><td>None</td></tr>
     <tr><th>Advertising</th><td>Google AdMob in the free version: one native ad on Home, a banner on Files, a full-screen ad after every third save at most, and rewarded videos only when you tap to watch. Never on the camera, crop, editors or the document viewer. None for Pro</td></tr>
     <tr><th>In-app purchases</th><td>Flatbird Pro, optional: a yearly or monthly subscription, or a one-time Lifetime purchase, through Google Play Billing</td></tr>
@@ -216,8 +216,14 @@ document scanner used as a fallback when the camera can't start. The first time
 one is needed, Google Play services may download it. That download is a request
 from Google Play services to Google; it carries no image, document or text. Once
 installed, the models run on the phone, and the images you give them are
-processed on the phone and not sent to Google. The Bangla recogniser
-(Tesseract) is bundled inside the app.</p>
+processed on the phone and not sent to Google.</p>
+
+<p>The Bangla recogniser (Tesseract) is not part of the first install, to keep the
+app small. The first time you choose Bangla text recognition, Flatbird asks
+<strong>Google Play</strong> to download its model (about 12 MB) as part of the
+app, the same way Google Play installs app updates. Flatbird has no server of its own
+for this. The download carries no image, document or text, and after it the
+model runs entirely on the phone, offline.</p>
 
 <h2 id="camera">7. Camera, photos and files</h2>
 
@@ -279,9 +285,10 @@ calendar or photo-library permission.</p>
 
 <p>Flatbird's own work never needs a network. It goes online only for Google's
 services: AdMob (free version), Google Play Billing, Google Play's in-app review
-card, and Google Play services' model downloads (§6). There is no telemetry
-channel and no developer server to reach. In airplane mode every scan, tool,
-OCR and search still works; only ads and new purchases wait.</p>
+card, Google Play services' model downloads, and the one-time Bangla text model
+download from Google Play (§6). There is no telemetry channel and no developer
+server to reach. In airplane mode every scan, tool, OCR and search still works;
+only ads, new purchases and a first-time model download wait.</p>
 
 <p>Links open in your browser or the relevant app only when you tap them: a link
 or Wi-Fi network read from a QR code, the Google Play listing, the developer's
