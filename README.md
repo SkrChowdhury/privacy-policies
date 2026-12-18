@@ -30,6 +30,7 @@ without taking the policies offline.
 | Swatchling | `com.skrchowdhury.swatchling` | `/swatchling/` · terms `/swatchling/terms/` |
 | Flatbird: PDF Scanner | `com.skrchowdhury.flatbird` | `/flatbird/` · terms `/flatbird/terms/` |
 | Kagoj | `com.skrchowdhury.kagoj` | `/kagoj/` · terms `/kagoj/terms/` |
+| উপহারের খাতা (Upohar Khata) | `com.skrchowdhury.upoharkhata` | `/upohar-khata/` |
 
 Base: `https://skrchowdhury.github.io/privacy-policies/`
 
@@ -508,6 +509,39 @@ written.
 - **Share / links:** note text via the share sheet; PDF (Plus) via
   react-native-share; feedback and rating open `mailto:` with only a subject; Play
   listing and `skrchowdhury.online` on tap; links in notes on tap.
+
+### উপহারের খাতা (Upohar Khata)
+
+Verified on 19 December 2026 against the app's source and its debug and release
+merged manifests. Version 1.0. A wedding gift ledger for Bangladesh (gate-mode
+envelope entry, people, invitations, reminders, tools); Bangla interface with
+English; aimed at adults (18+). Not yet on Google Play when first written.
+
+- **Release permissions (12 + the generated receiver permission):** `INTERNET`,
+  `ACCESS_NETWORK_STATE`; `RECORD_AUDIO` (app, voice entry, asked on first mic
+  tap); `com.android.vending.BILLING` (react-native-iap); `POST_NOTIFICATIONS`,
+  `SCHEDULE_EXACT_ALARM`, `RECEIVE_BOOT_COMPLETED`, `WAKE_LOCK`,
+  `FOREGROUND_SERVICE` (Notifee reminders); `USE_BIOMETRIC`, `USE_FINGERPRINT`
+  (app lock); `VIBRATE` (haptics). No camera, location, storage or contacts
+  permission: contacts come from Android's contact picker.
+- **Network:** Google Drive REST (`drive.appdata` only; Google Sign-In, Cloud
+  project `upohar-khata-app`), Google Play Billing (one-time
+  `upohar_pro_lifetime`), and Android's speech recognizer for voice entry
+  (on-device when possible; for Bangla usually the Google app's voice-typing
+  screen). No ads, analytics or crash reporter.
+- **Backup:** `upohar-backup-<ISO time>.json` in the Drive app folder (Pro): the
+  whole ledger. Daily, weekly or after each own event; newest 10 kept. Restore
+  replaces the ledger after keeping a copy. Same JSON can be saved as a file.
+- **Storage:** op-sqlite (person, household, event, gift, invitation; soft
+  deletes purged after 90 days); MMKV: settings, salted SHA-256 PIN hash, backup
+  state with the Google account email, Pro cache, snoozed reminders.
+- **`allowBackup="false"`.**
+- **Data safety:** declare Name, Phone number, Other financial info (gift
+  amounts) and Other user-generated content (notes) as collected, not shared,
+  optional, encrypted in transit, for app functionality (backup to the user's
+  own Drive). Audio not collected (no recording kept; recognition is Android's).
+- **Share / links:** backup file, PDF, CSV and recap picture via the save dialog
+  or share sheet; feedback opens `mailto:` with a subject and app/version line.
 
 ## Page structure
 
